@@ -4,20 +4,20 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>{{ $title ?? 'ANNETA Technologies | Engineering Better Business.' }}</title>
-    <meta name="description" content="{{ $description ?? 'ANNETA Technologies builds custom business applications, inventory & warehouse systems, purchasing workflows, and production management software that simplify operations and improve efficiency.' }}">
+    <title>{{ $title ?? __('landing.meta.title') }}</title>
+    <meta name="description" content="{{ $description ?? __('landing.meta.description') }}">
 
     <!-- Open Graph / Meta -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://anneta.cloud/">
-    <meta property="og:title" content="{{ $title ?? 'ANNETA Technologies | Engineering Better Business.' }}">
-    <meta property="og:description" content="Custom software solutions designed to simplify operations, improve productivity, and move your business forward.">
+    <meta property="og:title" content="{{ $title ?? __('landing.meta.title') }}">
+    <meta property="og:description" content="{{ $description ?? __('landing.hero.description') }}">
     <meta property="og:site_name" content="ANNETA Technologies">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ $title ?? 'ANNETA Technologies | Engineering Better Business.' }}">
-    <meta name="twitter:description" content="Custom software solutions designed to simplify operations, improve productivity, and move your business forward.">
+    <meta name="twitter:title" content="{{ $title ?? __('landing.meta.title') }}">
+    <meta name="twitter:description" content="{{ $description ?? __('landing.hero.description') }}">
 
     <link rel="canonical" href="https://anneta.cloud/">
 

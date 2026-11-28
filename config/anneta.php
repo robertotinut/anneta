@@ -8,8 +8,8 @@ return [
     'website' => 'anneta.cloud',
     'contact' => [
         'email' => env('ANNETA_EMAIL', 'hello@anneta.cloud'),
-        'phone_display' => env('ANNETA_PHONE_DISPLAY', '+62 812-3456-7890'),
-        'whatsapp_number' => env('ANNETA_WHATSAPP_NUMBER', '6281234567890'),
+        'phone_display' => env('ANNETA_PHONE_DISPLAY', '+62 858-5454-3488'),
+        'whatsapp_number' => env('ANNETA_WHATSAPP_NUMBER', '6285854543488'),
         'whatsapp_default_message' => env(
             'ANNETA_WHATSAPP_MESSAGE',
             'Hello ANNETA Technologies, I would like to consult on software solutions for my business.'

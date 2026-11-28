@@ -8,12 +8,12 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
             </div>
             <span class="text-[11px] font-medium text-slate-300 truncate">
-                ANNETA Enterprise · Operational Overview
+                {{ __('landing.hero.mockup.app_title') }}
             </span>
         </div>
         <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-400/25 text-[10px] font-medium text-emerald-300 shrink-0">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-            <span>WH-Central · Connected</span>
+            <span>{{ __('landing.hero.mockup.status') }}</span>
         </div>
     </div>
 
@@ -40,38 +40,38 @@
                         <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
                         </svg>
-                        <span class="text-[11px] hidden sm:inline">Dashboard</span>
+                        <span class="text-[11px] hidden sm:inline">{{ __('landing.hero.mockup.dashboard') }}</span>
                     </div>
                     <div class="flex items-center gap-2 px-2 py-1.5 rounded text-slate-400">
                         <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                         </svg>
-                        <span class="text-[11px] hidden sm:inline">Inventory</span>
+                        <span class="text-[11px] hidden sm:inline">{{ __('landing.hero.mockup.inventory') }}</span>
                     </div>
                     <div class="flex items-center gap-2 px-2 py-1.5 rounded text-slate-400">
                         <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                         </svg>
-                        <span class="text-[11px] hidden sm:inline">Purchasing</span>
+                        <span class="text-[11px] hidden sm:inline">{{ __('landing.hero.mockup.purchasing') }}</span>
                     </div>
                     <div class="flex items-center gap-2 px-2 py-1.5 rounded text-slate-400">
                         <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
                         </svg>
-                        <span class="text-[11px] hidden sm:inline">Production</span>
+                        <span class="text-[11px] hidden sm:inline">{{ __('landing.hero.mockup.production') }}</span>
                     </div>
                     <div class="flex items-center gap-2 px-2 py-1.5 rounded text-slate-400">
                         <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                         </svg>
-                        <span class="text-[11px] hidden sm:inline">Reports</span>
+                        <span class="text-[11px] hidden sm:inline">{{ __('landing.hero.mockup.reports') }}</span>
                     </div>
                 </div>
             </div>
 
             <div class="pt-3 border-t border-white/10 hidden sm:block">
-                <span class="text-[9px] uppercase tracking-wider text-slate-400 block">Workspace</span>
-                <span class="text-[10px] font-medium text-slate-200">Operations Suite</span>
+                <span class="text-[9px] uppercase tracking-wider text-slate-400 block">{{ __('landing.hero.mockup.workspace_label') }}</span>
+                <span class="text-[10px] font-medium text-slate-200">{{ __('landing.hero.mockup.workspace_name') }}</span>
             </div>
         </div>
 
@@ -81,15 +81,15 @@
             <!-- Top Header -->
             <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
                 <div>
-                    <h3 class="text-sm font-bold text-deep-navy leading-tight">Operational Overview</h3>
-                    <p class="text-[10px] text-slate-500">Inventory, procurement &amp; production summary</p>
+                    <h3 class="text-sm font-bold text-deep-navy leading-tight">{{ __('landing.hero.mockup.overview_title') }}</h3>
+                    <p class="text-[10px] text-slate-500">{{ __('landing.hero.mockup.overview_desc') }}</p>
                 </div>
                 <div class="flex items-center gap-2">
                     <span class="px-2 py-1 rounded bg-white border border-slate-200 text-[10px] font-semibold text-slate-600">
-                        Q4 2025
+                        {{ __('landing.hero.mockup.period') }}
                     </span>
                     <span class="px-2.5 py-1 rounded bg-deep-navy text-white text-[10px] font-semibold">
-                        Export Report
+                        {{ __('landing.hero.mockup.export_btn') }}
                     </span>
                 </div>
             </div>
@@ -97,19 +97,19 @@
             <!-- 3 KPI Cards -->
             <div class="grid grid-cols-3 gap-2.5">
                 <div class="bg-white p-2.5 sm:p-3 rounded-md border border-slate-200/90">
-                    <span class="text-[9px] font-semibold text-slate-500 uppercase tracking-wider block">Total Inventory</span>
+                    <span class="text-[9px] font-semibold text-slate-500 uppercase tracking-wider block">{{ __('landing.hero.mockup.kpi_total_inventory') }}</span>
                     <div class="text-sm sm:text-base font-extrabold text-deep-navy mt-0.5">24,580</div>
                     <span class="text-[9px] font-medium text-emerald-700 block mt-0.5">+4.2% vs last month</span>
                 </div>
 
                 <div class="bg-white p-2.5 sm:p-3 rounded-md border border-slate-200/90">
-                    <span class="text-[9px] font-semibold text-slate-500 uppercase tracking-wider block truncate">Open Purchase Orders</span>
+                    <span class="text-[9px] font-semibold text-slate-500 uppercase tracking-wider block truncate">{{ __('landing.hero.mockup.kpi_open_po') }}</span>
                     <div class="text-sm sm:text-base font-extrabold text-deep-navy mt-0.5">12</div>
                     <span class="text-[9px] font-medium text-amber-700 block mt-0.5">3 pending approval</span>
                 </div>
 
                 <div class="bg-white p-2.5 sm:p-3 rounded-md border border-slate-200/90">
-                    <span class="text-[9px] font-semibold text-slate-500 uppercase tracking-wider block truncate">Production Orders</span>
+                    <span class="text-[9px] font-semibold text-slate-500 uppercase tracking-wider block truncate">{{ __('landing.hero.mockup.kpi_prod_orders') }}</span>
                     <div class="text-sm sm:text-base font-extrabold text-deep-navy mt-0.5">8</div>
                     <span class="text-[9px] font-medium text-sky-700 block mt-0.5">94% on schedule</span>
                 </div>
@@ -120,7 +120,7 @@
                 <!-- Left 7 Cols: Inventory Movement Bar Chart (Jul-Dec) -->
                 <div class="sm:col-span-7 bg-white p-3 rounded-md border border-slate-200/90 flex flex-col justify-between">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-[11px] font-bold text-deep-navy">Inventory Movement</span>
+                        <span class="text-[11px] font-bold text-deep-navy">{{ __('landing.hero.mockup.chart_movement') }}</span>
                         <div class="flex items-center gap-2 text-[9px] text-slate-500">
                             <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 bg-deep-navy inline-block"></span>Inbound</span>
                             <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 bg-champagne-gold inline-block"></span>Outbound</span>

@@ -9,8 +9,8 @@
             <div class="flex items-start justify-between gap-3">
                 <div>
                     <span class="solution-num font-serif italic text-base text-champagne-gold block mb-1">01</span>
-                    <h3 class="text-sm sm:text-base font-bold text-deep-navy">Inventory &amp; Warehouse Systems</h3>
-                    <p class="text-xs text-slate-gray mt-1">Stock movements, bin locations &amp; multi-warehouse sync</p>
+                    <h3 class="text-sm sm:text-base font-bold text-deep-navy">{{ __('landing.solutions.tab1.title') }}</h3>
+                    <p class="text-xs text-slate-gray mt-1">{{ __('landing.solutions.tab1.desc') }}</p>
                 </div>
                 <span class="solution-arrow text-champagne-gold text-sm font-bold transition-transform group-hover:translate-x-1 mt-1">→</span>
             </div>
@@ -24,8 +24,8 @@
             <div class="flex items-start justify-between gap-3">
                 <div>
                     <span class="solution-num font-serif italic text-base text-slate-400 block mb-1">02</span>
-                    <h3 class="text-sm sm:text-base font-bold text-deep-navy">Purchasing &amp; Procurement Systems</h3>
-                    <p class="text-xs text-slate-gray mt-1">Purchase requests, approval hierarchies &amp; vendor PO tracking</p>
+                    <h3 class="text-sm sm:text-base font-bold text-deep-navy">{{ __('landing.solutions.tab2.title') }}</h3>
+                    <p class="text-xs text-slate-gray mt-1">{{ __('landing.solutions.tab2.desc') }}</p>
                 </div>
                 <span class="solution-arrow text-slate-400 group-hover:text-champagne-gold text-sm font-bold transition-transform group-hover:translate-x-1 mt-1">→</span>
             </div>
@@ -39,8 +39,8 @@
             <div class="flex items-start justify-between gap-3">
                 <div>
                     <span class="solution-num font-serif italic text-base text-slate-400 block mb-1">03</span>
-                    <h3 class="text-sm sm:text-base font-bold text-deep-navy">Production &amp; Operational Systems</h3>
-                    <p class="text-xs text-slate-gray mt-1">Work orders, bill of materials &amp; daily floor monitoring</p>
+                    <h3 class="text-sm sm:text-base font-bold text-deep-navy">{{ __('landing.solutions.tab3.title') }}</h3>
+                    <p class="text-xs text-slate-gray mt-1">{{ __('landing.solutions.tab3.desc') }}</p>
                 </div>
                 <span class="solution-arrow text-slate-400 group-hover:text-champagne-gold text-sm font-bold transition-transform group-hover:translate-x-1 mt-1">→</span>
             </div>
@@ -55,20 +55,20 @@
             <div class="flex items-center gap-4">
                 <div class="flex items-center gap-1.5">
                     <span class="w-2 h-2 bg-champagne-gold"></span>
-                    <span class="text-xs font-semibold tracking-wider uppercase text-white">ANNETA Operational Suite · Enterprise Ledger</span>
+                    <span class="text-xs font-semibold tracking-wider uppercase text-white">{{ __('landing.solutions.suite_title') }}</span>
                 </div>
                 <span class="hidden sm:inline text-white/25">|</span>
                 <span id="solution-breadcrumb" class="hidden sm:inline text-[11px] tracking-wider uppercase text-slate-300">
-                    Modules / Inventory &amp; Warehouse
+                    {{ __('landing.solutions.tab1.breadcrumb') }}
                 </span>
             </div>
             <div class="flex items-center gap-3 text-[11px]">
                 <span class="hidden md:inline text-slate-400">System Showcase View</span>
                 <span class="px-2.5 py-1 border border-white/15 bg-white/[0.05] text-slate-200 tracking-wide">
-                    All Divisions
+                    {{ __('landing.solutions.all_divisions') }}
                 </span>
                 <span class="px-2.5 py-1 bg-champagne-gold text-dark-navy font-bold tracking-wide">
-                    Export CSV
+                    {{ __('landing.solutions.export_csv') }}
                 </span>
             </div>
         </div>
@@ -586,9 +586,9 @@
 <script>
 function switchSolutionTab(tabName) {
     var breadcrumbs = {
-        inventory: 'Modules / Inventory & Warehouse',
-        purchasing: 'Modules / Purchasing & Procurement',
-        production: 'Modules / Production & Operations'
+        inventory: "{{ __('landing.solutions.tab1.breadcrumb') }}",
+        purchasing: "{{ __('landing.solutions.tab2.breadcrumb') }}",
+        production: "{{ __('landing.solutions.tab3.breadcrumb') }}"
     };
 
     var breadcrumbEl = document.getElementById('solution-breadcrumb');

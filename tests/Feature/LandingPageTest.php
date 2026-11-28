@@ -16,8 +16,40 @@ class LandingPageTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('ANNETA Technologies', false);
-        $response->assertSee('Engineering Better Business.', false);
+        $response->assertSee('Engineering', false);
+        $response->assertSee('Better Business.', false);
         $response->assertSee('Custom software solutions designed to simplify operations', false);
+    }
+
+    /**
+     * Test switching locale to Indonesian displays Indonesian content.
+     */
+    public function test_landing_page_renders_in_indonesian(): void
+    {
+        $response = $this->withSession(['locale' => 'id'])->get('/');
+
+        $response->assertOk();
+        $response->assertSee('Membangun Sistem,', false);
+        $response->assertSee('Memajukan Bisnis.', false);
+        $response->assertSee('Bisnis Anda Berhak Memiliki Sistem yang Lebih Baik.', false);
+        $response->assertSee('Pengembangan Software Kustom', false);
+        $response->assertSee('Sistem Inventaris &amp; Pergudangan', false);
+        $response->assertSee('Konsultasi Proyek', false);
+    }
+
+    /**
+     * Test locale switch endpoint redirects back and persists in session.
+     */
+    public function test_locale_switch_endpoint(): void
+    {
+        $response = $this->get('/lang/id');
+
+        $response->assertRedirect();
+        $response->assertSessionHas('locale', 'id');
+
+        $responseEn = $this->get('/lang/en');
+        $responseEn->assertRedirect();
+        $responseEn->assertSessionHas('locale', 'en');
     }
 
     /**
@@ -83,8 +115,11 @@ class LandingPageTest extends TestCase
 
         $whatsappUrl = Anneta::whatsappUrl();
         $this->assertNotEmpty($whatsappUrl);
-        $this->assertStringContainsString('wa.me', $whatsappUrl);
+        $this->assertStringContainsString('wa.me/6285854543488', $whatsappUrl);
+        $this->assertSame('+62 858-5454-3488', Anneta::phoneDisplay());
+
         $response->assertSee('Start a Conversation', false);
+        $response->assertSee(Anneta::phoneDisplay(), false);
         $response->assertSee(Anneta::email(), false);
         $response->assertSee(Anneta::website(), false);
     }
@@ -97,7 +132,7 @@ class LandingPageTest extends TestCase
         $payload = [
             'name' => 'Budi Santoso',
             'company' => 'PT Maju Bersama',
-            'whatsapp' => '+6281234567890',
+            'whatsapp' => '+6285854543488',
             'service' => 'Inventory & Warehouse Management',
             'budget' => '1 - 3 Months',
             'message' => 'We need custom software to synchronize warehouse stock across Surabaya and Jakarta.',
@@ -108,6 +143,33 @@ class LandingPageTest extends TestCase
         $response->assertRedirect();
         $response->assertSessionHas('inquiry_success');
         $response->assertSessionHas('inquiry_whatsapp_url');
+
+        $waUrl = session('inquiry_whatsapp_url');
+        $this->assertStringContainsString('6285854543488', $waUrl);
+    }
+
+    /**
+     * Test project inquiry submission in Indonesian locale provides Indonesian success and WhatsApp message.
+     */
+    public function test_project_inquiry_submission_in_indonesian(): void
+    {
+        $payload = [
+            'name' => 'Budi Santoso',
+            'company' => 'PT Maju Bersama',
+            'whatsapp' => '+6285854543488',
+            'service' => 'Inventory & Warehouse Management',
+            'budget' => '1 - 3 Months',
+            'message' => 'Butuh sistem inventaris dan pergudangan terintegrasi.',
+        ];
+
+        $response = $this->withSession(['locale' => 'id'])->post('/inquiry', $payload);
+
+        $response->assertRedirect();
+        $response->assertSessionHas('inquiry_success');
+        $this->assertStringContainsString('Terima kasih!', session('inquiry_success'));
+
+        $waUrl = session('inquiry_whatsapp_url');
+        $this->assertStringContainsString('Halo%20ANNETA%20Technologies', $waUrl);
     }
 
     /**

@@ -8,52 +8,52 @@
                     <x-logo theme="dark" size="md" />
                 </a>
                 <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
-                    A software development company that helps businesses improve their operations through custom software and digital solutions.
+                    {{ __('landing.footer.bio') }}
                 </p>
                 <div class="pt-1 flex items-center gap-3">
                     <span class="w-6 h-px bg-champagne-gold"></span>
-                    <span class="font-serif italic text-base text-soft-gold">Engineering Better Business.</span>
+                    <span class="font-serif italic text-base text-soft-gold">{{ __('landing.footer.tagline') }}</span>
                 </div>
             </div>
 
             <!-- Col 2: Navigation (2 Cols) -->
             <div class="lg:col-span-2 space-y-4">
-                <h4 class="text-[11px] font-semibold text-champagne-gold uppercase tracking-[0.2em]">Company</h4>
+                <h4 class="text-[11px] font-semibold text-champagne-gold uppercase tracking-[0.2em]">{{ __('landing.footer.company') }}</h4>
                 <ul class="space-y-2.5 text-sm">
-                    <li><a href="#hero" class="text-slate-300 hover:text-white transition-colors">Home</a></li>
-                    <li><a href="#services" class="text-slate-300 hover:text-white transition-colors">Services</a></li>
-                    <li><a href="#solutions" class="text-slate-300 hover:text-white transition-colors">Solutions</a></li>
-                    <li><a href="#about" class="text-slate-300 hover:text-white transition-colors">About</a></li>
-                    <li><a href="#contact" class="text-slate-300 hover:text-white transition-colors">Contact</a></li>
+                    <li><a href="#hero" class="text-slate-300 hover:text-white transition-colors">{{ __('landing.nav.home') }}</a></li>
+                    <li><a href="#services" class="text-slate-300 hover:text-white transition-colors">{{ __('landing.nav.services') }}</a></li>
+                    <li><a href="#solutions" class="text-slate-300 hover:text-white transition-colors">{{ __('landing.nav.solutions') }}</a></li>
+                    <li><a href="#about" class="text-slate-300 hover:text-white transition-colors">{{ __('landing.nav.about') }}</a></li>
+                    <li><a href="#contact" class="text-slate-300 hover:text-white transition-colors">{{ __('landing.nav.contact') }}</a></li>
                 </ul>
             </div>
 
             <!-- Col 3: Services (3 Cols) -->
             <div class="lg:col-span-3 space-y-4">
-                <h4 class="text-[11px] font-semibold text-champagne-gold uppercase tracking-[0.2em]">Services</h4>
+                <h4 class="text-[11px] font-semibold text-champagne-gold uppercase tracking-[0.2em]">{{ __('landing.footer.services') }}</h4>
                 <ul class="space-y-2.5 text-sm">
-                    <li><a href="#services" class="text-slate-300 hover:text-white transition-colors">Custom Software Development</a></li>
-                    <li><a href="#services" class="text-slate-300 hover:text-white transition-colors">Inventory &amp; Warehouse Management</a></li>
-                    <li><a href="#services" class="text-slate-300 hover:text-white transition-colors">Purchasing Management Systems</a></li>
-                    <li><a href="#services" class="text-slate-300 hover:text-white transition-colors">Production Management Systems</a></li>
-                    <li><a href="#services" class="text-slate-300 hover:text-white transition-colors">Business Process Automation</a></li>
-                    <li><a href="#services" class="text-slate-300 hover:text-white transition-colors">Web Application Development</a></li>
+                    <li><a href="#services" class="text-slate-300 hover:text-white transition-colors">{{ __('landing.services.s1_title') }}</a></li>
+                    <li><a href="#services" class="text-slate-300 hover:text-white transition-colors">{{ __('landing.services.s2_title') }}</a></li>
+                    <li><a href="#services" class="text-slate-300 hover:text-white transition-colors">{{ __('landing.services.s3_title') }}</a></li>
+                    <li><a href="#services" class="text-slate-300 hover:text-white transition-colors">{{ __('landing.services.s4_title') }}</a></li>
+                    <li><a href="#services" class="text-slate-300 hover:text-white transition-colors">{{ __('landing.services.s5_title') }}</a></li>
+                    <li><a href="#services" class="text-slate-300 hover:text-white transition-colors">{{ __('landing.services.s6_title') }}</a></li>
                 </ul>
             </div>
 
             <!-- Col 4: Contact & Solutions (3 Cols) -->
             <div class="lg:col-span-3 space-y-6">
                 <div>
-                    <h4 class="text-[11px] font-semibold text-champagne-gold uppercase tracking-[0.2em] mb-4">Solutions</h4>
+                    <h4 class="text-[11px] font-semibold text-champagne-gold uppercase tracking-[0.2em] mb-4">{{ __('landing.footer.solutions') }}</h4>
                     <ul class="space-y-2 text-sm">
-                        <li><a href="#solutions" class="text-slate-300 hover:text-white transition-colors">Inventory &amp; Warehouse Systems</a></li>
-                        <li><a href="#solutions" class="text-slate-300 hover:text-white transition-colors">Purchasing &amp; Procurement Systems</a></li>
-                        <li><a href="#solutions" class="text-slate-300 hover:text-white transition-colors">Production &amp; Operational Systems</a></li>
+                        <li><a href="#solutions" class="text-slate-300 hover:text-white transition-colors">{{ __('landing.solutions.tab1.title') }}</a></li>
+                        <li><a href="#solutions" class="text-slate-300 hover:text-white transition-colors">{{ __('landing.solutions.tab2.title') }}</a></li>
+                        <li><a href="#solutions" class="text-slate-300 hover:text-white transition-colors">{{ __('landing.solutions.tab3.title') }}</a></li>
                     </ul>
                 </div>
 
                 <div class="pt-4 border-t border-white/10">
-                    <h4 class="text-[11px] font-semibold text-champagne-gold uppercase tracking-[0.2em] mb-3">Get in Touch</h4>
+                    <h4 class="text-[11px] font-semibold text-champagne-gold uppercase tracking-[0.2em] mb-3">{{ __('landing.footer.get_in_touch') }}</h4>
                     <ul class="space-y-2 text-sm text-slate-400">
                         <li>
                             <a href="{{ \App\Support\Anneta::whatsappUrl() }}" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
@@ -74,9 +74,9 @@
 
         <!-- Bottom Editorial Copyright Bar -->
         <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-            <p>&copy; {{ date('Y') }} ANNETA Technologies. All rights reserved.</p>
+            <p>&copy; {{ date('Y') }} ANNETA Technologies. {{ __('landing.footer.rights') }}</p>
             <div class="flex items-center gap-6">
-                <a href="#contact" class="hover:text-slate-300 transition-colors">Consultation</a>
+                <a href="#contact" class="hover:text-slate-300 transition-colors">{{ __('landing.footer.consultation') }}</a>
                 <span class="text-white/15">|</span>
                 <span class="text-slate-400">{{ \App\Support\Anneta::website() }}</span>
             </div>
