@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Cormorant Garamond', Georgia, Cambria, 'Times New Roman', Times, serif;
+
+    --color-deep-navy: #102A43;
+    --color-dark-navy: #0B1F33;
+    --color-champagne-gold: #D5A441;
+    --color-soft-gold: #E8C477;
+    --color-off-white: #F7F8FA;
+    --color-warm-ivory: #F6F4EF;
+    --color-slate-gray: #64748B;
+}
+
+@layer base {
+    html {
+        scroll-padding-top: 4.5rem;
+    }
+}
+
+@layer utilities {
+    .bg-grid-navy {
+        background-image:
+            linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 4rem 4rem;
+    }
+
+    .bg-grid-editorial {
+        background-image:
+            linear-gradient(to right, rgba(16, 42, 67, 0.05) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(16, 42, 67, 0.05) 1px, transparent 1px);
+        background-size: 4rem 4rem;
+    }
+}
