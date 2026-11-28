@@ -17,6 +17,12 @@
                 <a href="#solutions" class="text-sm font-medium text-slate-300 hover:text-white transition-colors py-2">{{ __('landing.nav.solutions') }}</a>
             </li>
             <li>
+                <a href="{{ route('demo') }}" class="text-sm font-semibold text-champagne-gold hover:text-soft-gold transition-colors py-2 flex items-center gap-1.5">
+                    <span>Demo</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-champagne-gold animate-pulse"></span>
+                </a>
+            </li>
+            <li>
                 <a href="#about" class="text-sm font-medium text-slate-300 hover:text-white transition-colors py-2">{{ __('landing.nav.about') }}</a>
             </li>
             <li>
@@ -83,6 +89,10 @@
         <a href="#hero" class="mobile-nav-link block px-3 py-2.5 text-sm font-medium text-white hover:text-champagne-gold border-b border-white/5">{{ __('landing.nav.home') }}</a>
         <a href="#services" class="mobile-nav-link block px-3 py-2.5 text-sm font-medium text-slate-300 hover:text-champagne-gold border-b border-white/5">{{ __('landing.nav.services') }}</a>
         <a href="#solutions" class="mobile-nav-link block px-3 py-2.5 text-sm font-medium text-slate-300 hover:text-champagne-gold border-b border-white/5">{{ __('landing.nav.solutions') }}</a>
+        <a href="{{ route('demo') }}" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 text-sm font-semibold text-champagne-gold hover:text-soft-gold border-b border-white/5">
+            <span>{{ app()->getLocale() === 'id' ? 'Katalog & Live Demo' : 'Live Demo & Catalog' }}</span>
+            <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-champagne-gold/15 text-champagne-gold">6 Sistem</span>
+        </a>
         <a href="#about" class="mobile-nav-link block px-3 py-2.5 text-sm font-medium text-slate-300 hover:text-champagne-gold border-b border-white/5">{{ __('landing.nav.about') }}</a>
         <a href="#contact" class="mobile-nav-link block px-3 py-2.5 text-sm font-medium text-slate-300 hover:text-champagne-gold">{{ __('landing.nav.contact') }}</a>
         <div class="pt-4">

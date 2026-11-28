@@ -310,6 +310,27 @@
             <!-- Prominent Dashboard Showcase -->
             <x-solutions-preview />
 
+            <!-- Interactive Catalog Invitation Banner -->
+            <div class="mt-12 rounded-xl bg-[#0B1F33] text-white p-7 sm:p-9 border border-white/10 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 text-xs font-semibold text-champagne-gold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-champagne-gold animate-pulse"></span>
+                        <span>{{ app()->getLocale() === 'id' ? 'Katalog Sistem Lengkap' : 'Full System Catalog' }}</span>
+                    </div>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white">
+                        {{ app()->getLocale() === 'id' ? 'Ingin mencoba demo sistem kustom lainnya?' : 'Looking to explore more operational system prototypes?' }}
+                    </h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        {{ app()->getLocale() === 'id' ? 'Kunjungi katalog interaktif kami untuk melihat arsitektur & simulasi alur Multi-Gudang (WMS), Pengadaan (Purchasing & RFQ), HR & Geofence Payroll, POS Apotek & Kasir Retail, hingga Booking Lapangan.' : 'Browse our interactive catalog featuring live workflows for Multi-Warehouse WMS, Procurement & RFQ, HR & Geofence Payroll, Pharmacy & Multi-Outlet POS, and Sports Facility Booking Engines.' }}
+                    </p>
+                </div>
+                <a href="{{ route('demo') }}"
+                   class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md text-sm font-bold text-dark-navy bg-champagne-gold hover:bg-soft-gold shrink-0 transition-colors shadow-md">
+                    <span>{{ app()->getLocale() === 'id' ? 'Buka Katalog & Live Demo' : 'Explore System Catalog' }}</span>
+                    <span aria-hidden="true">→</span>
+                </a>
+            </div>
+
         </div>
     </section>
 

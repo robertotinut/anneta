@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>{{ app()->getLocale() === 'id' ? 'Live Demo Sistem Operasional · ANNETA Technologies' : 'Live Interactive Demo · ANNETA Technologies' }}</title>
-    <meta name="description" content="Simulasi interaktif modul aplikasi bisnis kustom ANNETA Technologies: Inventaris & Pergudangan, Pengadaan & Purchasing, serta Manajemen Operasional Produksi.">
+    <title>{{ app()->getLocale() === 'id' ? 'Katalog Sistem & Live Demo Interaktif · ANNETA Technologies' : 'Interactive Demo & Enterprise System Catalog · ANNETA Technologies' }}</title>
+    <meta name="description" content="Eksplorasi katalog sistem software kustom ANNETA Technologies: Inventaris Multi-Gudang, Pengadaan & Purchasing, HR & Payroll, Farmasi Apotek, Kasir Multi-Outlet, dan Booking Fasilitas.">
 
-    <!-- Fonts -->
+    <!-- Typography -->
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=cormorant-garamond:600,700|instrument-sans:400,500,600,700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.bunny.net/css?family=cormorant-garamond:500,600,700|instrument-sans:400,500,600,700&display=swap" rel="stylesheet" />
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -26,9 +26,9 @@
                 <div class="hidden sm:flex items-center gap-2 border-l border-white/20 pl-4">
                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-champagne-gold/15 text-soft-gold text-[10px] font-bold uppercase tracking-wider border border-champagne-gold/30">
                         <span class="w-1.5 h-1.5 rounded-full bg-champagne-gold animate-pulse"></span>
-                        <span>Interactive Prototype</span>
+                        <span>{{ app()->getLocale() === 'id' ? 'Katalog & Live Demo' : 'Live Catalog & Demos' }}</span>
                     </span>
-                    <span class="text-xs text-slate-400">v2.4 Enterprise</span>
+                    <span class="text-xs text-slate-400">Enterprise Systems</span>
                 </div>
             </div>
 
@@ -47,20 +47,20 @@
 
                 <a href="{{ route('home') }}"
                    class="hidden md:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white transition-colors">
-                    <span>← {{ app()->getLocale() === 'id' ? 'Kembali ke Web' : 'Back to Website' }}</span>
+                    <span>← {{ app()->getLocale() === 'id' ? 'Kembali ke Beranda' : 'Back to Home' }}</span>
                 </a>
 
-                <a href="{{ \App\Support\Anneta::whatsappUrl(app()->getLocale() === 'id' ? 'Halo ANNETA Technologies, saya telah mencoba Live Demo dan ingin konsultasi sistem kustom untuk bisnis saya.' : 'Hello ANNETA Technologies, I tested your Live Demo and would like to discuss custom system development.') }}"
+                <a href="{{ \App\Support\Anneta::whatsappUrl(app()->getLocale() === 'id' ? 'Halo ANNETA Technologies, saya telah melihat katalog demo sistem dan ingin berkonsultasi mengenai solusi yang sesuai untuk bisnis saya.' : 'Hello ANNETA Technologies, I explored your demo catalog and would like to discuss custom system development.') }}"
                    target="_blank" rel="noopener noreferrer"
                    class="inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-md text-xs sm:text-sm font-bold text-dark-navy bg-champagne-gold hover:bg-soft-gold transition-colors">
-                    <span>{{ app()->getLocale() === 'id' ? 'Konsultasi Kustom' : 'Discuss Your Custom System' }}</span>
+                    <span>{{ app()->getLocale() === 'id' ? 'Konsultasi Proyek' : 'Discuss Your Project' }}</span>
                     <span aria-hidden="true">→</span>
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- Top Demo Orientation Notice -->
+    <!-- Top Sandbox Orientation Banner -->
     <div class="bg-[#081728] text-slate-300 py-3 px-4 border-b border-white/10 text-xs">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2">
@@ -69,70 +69,207 @@
                 </svg>
                 <span>
                     @if(app()->getLocale() === 'id')
-                        <strong>Simulasi Demo Interaktif:</strong> Jelajahi fungsionalitas modul operasional di bawah ini. Anda dapat berpindah tab modul, melihat ringkasan metrik, dan menekan tombol simulasi aksi.
+                        <strong>Eksplorasi Sistem &amp; Portofolio:</strong> Di halaman ini Anda dapat melihat arsitektur sistem nyata yang kami bangun. Seluruh modul dapat disesuaikan 100% mengikuti SOP dan alur kerja unik perusahaan Anda.
                     @else
-                        <strong>Interactive Demo Environment:</strong> Explore real-world operational workflows below. Switch modules, examine key performance indicators, and trigger simulated enterprise actions.
+                        <strong>Interactive System Catalog:</strong> Explore real production-grade architectures built by ANNETA. Every workflow and rule can be tailored 100% to your specific company operations.
                     @endif
                 </span>
             </div>
             <div class="flex items-center gap-2 text-[11px] text-slate-400">
                 <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                <span>Sandbox Mode · Sample Data Set</span>
+                <span>Active Demonstrations · 6 Core Systems</span>
             </div>
         </div>
     </div>
 
-    <!-- Main Workspace Canvas -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
 
         <!-- Header Title Banner -->
-        <div class="bg-white border border-stone-300 p-6 sm:p-8 rounded-lg shadow-sm">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-                <div class="lg:col-span-8 space-y-2">
+        <div class="bg-white border border-stone-300 p-6 sm:p-10 rounded-lg shadow-sm">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+                <div class="lg:col-span-8 space-y-3">
                     <span class="text-[11px] font-semibold tracking-[0.22em] text-champagne-gold uppercase block">
-                        ANNETA OPERATIONAL SUITE · LIVE DEMO
+                        ANNETA PORTFOLIO &amp; DEMONSTRATION HUB
                     </span>
-                    <h1 class="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] font-bold text-deep-navy tracking-tight leading-tight">
+                    <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-deep-navy tracking-tight leading-[1.12]">
                         @if(app()->getLocale() === 'id')
-                            Simulasi Software Bisnis &amp; Operasional Terpadu
+                            Katalog Sistem Teruji &amp; Demo Interaktif
                         @else
-                            Applied Enterprise Operations &amp; Systems Showcase
+                            Enterprise System Catalog &amp; Interactive Demos
                         @endif
                     </h1>
-                    <p class="text-sm text-slate-600 leading-relaxed max-w-2xl pt-1">
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl pt-1">
                         @if(app()->getLocale() === 'id')
-                            Platform software kustom yang menghubungkan lantai gudang, divisi purchasing, dan kontrol produksi ke dalam satu visibilitas terpusat tanpa hambatan rekonsiliasi manual.
+                            Pilihan arsitektur aplikasi bisnis yang telah kami bangun dan implementasikan. Dari logistik multi-gudang dan pengadaan berjenjang, hingga HR payroll dan kasir multi-cabang.
                         @else
-                            Custom business software connecting warehouse floors, procurement teams, and shop-floor execution into unified, reliable visibility.
+                            A curated collection of operational software architectures engineered for business efficiency. From multi-warehouse logistics and procurement to HR payroll and multi-outlet retail.
                         @endif
                     </p>
                 </div>
 
-                <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 justify-end">
-                    <div class="p-3 bg-slate-50 border border-stone-200 rounded text-xs space-y-1">
-                        <div class="flex justify-between text-slate-500">
-                            <span>Status Server:</span>
-                            <span class="text-emerald-700 font-bold">Online · 99.98%</span>
+                <div class="lg:col-span-4 flex flex-col justify-end space-y-2">
+                    <div class="p-4 bg-[#FAF9F6] border border-stone-200 rounded text-xs space-y-2">
+                        <div class="flex items-center justify-between text-slate-500">
+                            <span class="font-medium">Total Sistem Katalog:</span>
+                            <span class="text-deep-navy font-bold">6 Solusi Terapan</span>
                         </div>
-                        <div class="flex justify-between text-slate-500">
-                            <span>Database:</span>
-                            <span class="text-deep-navy font-semibold">MySQL Enterprise</span>
+                        <div class="flex items-center justify-between text-slate-500">
+                            <span class="font-medium">Kustomisasi Source Code:</span>
+                            <span class="text-emerald-700 font-bold">100% Hak Milik Klien</span>
                         </div>
-                        <div class="flex justify-between text-slate-500">
-                            <span>Arsitektur:</span>
-                            <span class="text-deep-navy font-semibold">Dedicated Isolated</span>
+                        <div class="flex items-center justify-between text-slate-500">
+                            <span class="font-medium">Biaya Bulanan Pihak Ketiga:</span>
+                            <span class="text-deep-navy font-bold">Rp 0 (Mandiri di Server Anda)</span>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Interactive Module Showcase -->
-        <div>
-            <x-solutions-preview />
-        </div>
 
-        <!-- Demonstration Action Toast Notification -->
+        <!-- =====================================================================
+             SECTION 1: SYSTEM CATALOG DIRECTORY (The 6 Curated Systems)
+             ===================================================================== -->
+        <section class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-stone-300">
+                <div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-deep-navy">
+                        {{ app()->getLocale() === 'id' ? 'Daftar Sistem Contoh Siap Kustomisasi' : 'Featured Production Architectures' }}
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                        {{ app()->getLocale() === 'id' ? 'Pilih sistem untuk mempelajari cakupan modul atau langsung konsultasikan kustomisasi.' : 'Browse existing systems to envision how similar modules can be implemented for your company.' }}
+                    </p>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
+                    <a href="{{ route('demo', ['category' => 'all']) }}"
+                       class="px-3 py-1.5 rounded-full font-semibold whitespace-nowrap transition-colors {{ $selectedCategory === 'all' ? 'bg-[#0B1F33] text-white' : 'bg-white border border-stone-200 text-slate-600 hover:bg-slate-100' }}">
+                        {{ app()->getLocale() === 'id' ? 'Semua (6)' : 'All Systems (6)' }}
+                    </a>
+                    <a href="{{ route('demo', ['category' => 'inventory']) }}"
+                       class="px-3 py-1.5 rounded-full font-semibold whitespace-nowrap transition-colors {{ $selectedCategory === 'inventory' ? 'bg-[#0B1F33] text-white' : 'bg-white border border-stone-200 text-slate-600 hover:bg-slate-100' }}">
+                        {{ app()->getLocale() === 'id' ? 'Gudang & Stok' : 'Warehouse & Stock' }}
+                    </a>
+                    <a href="{{ route('demo', ['category' => 'purchasing']) }}"
+                       class="px-3 py-1.5 rounded-full font-semibold whitespace-nowrap transition-colors {{ $selectedCategory === 'purchasing' ? 'bg-[#0B1F33] text-white' : 'bg-white border border-stone-200 text-slate-600 hover:bg-slate-100' }}">
+                        {{ app()->getLocale() === 'id' ? 'Pengadaan / Purchasing' : 'Purchasing' }}
+                    </a>
+                    <a href="{{ route('demo', ['category' => 'hr']) }}"
+                       class="px-3 py-1.5 rounded-full font-semibold whitespace-nowrap transition-colors {{ $selectedCategory === 'hr' ? 'bg-[#0B1F33] text-white' : 'bg-white border border-stone-200 text-slate-600 hover:bg-slate-100' }}">
+                        {{ app()->getLocale() === 'id' ? 'SDM & Payroll' : 'HR & Payroll' }}
+                    </a>
+                    <a href="{{ route('demo', ['category' => 'retail']) }}"
+                       class="px-3 py-1.5 rounded-full font-semibold whitespace-nowrap transition-colors {{ $selectedCategory === 'retail' ? 'bg-[#0B1F33] text-white' : 'bg-white border border-stone-200 text-slate-600 hover:bg-slate-100' }}">
+                        {{ app()->getLocale() === 'id' ? 'Retail & Kasir' : 'Retail & POS' }}
+                    </a>
+                    <a href="{{ route('demo', ['category' => 'facility']) }}"
+                       class="px-3 py-1.5 rounded-full font-semibold whitespace-nowrap transition-colors {{ $selectedCategory === 'facility' ? 'bg-[#0B1F33] text-white' : 'bg-white border border-stone-200 text-slate-600 hover:bg-slate-100' }}">
+                        {{ app()->getLocale() === 'id' ? 'Booking Fasilitas' : 'Facility Scheduling' }}
+                    </a>
+                </div>
+            </div>
+
+            <!-- Grid of System Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                @foreach($systems as $system)
+                    <div class="bg-white border border-stone-300 rounded-lg p-6 flex flex-col justify-between shadow-sm hover:border-champagne-gold transition-all duration-200 group">
+                        <div class="space-y-4">
+                            <!-- Category Badge & Header -->
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200">
+                                    {{ $system['badge'] }}
+                                </span>
+                                <span class="text-[11px] font-semibold text-champagne-gold">
+                                    {{ app()->getLocale() === 'id' ? $system['category_label_id'] : $system['category_label_en'] }}
+                                </span>
+                            </div>
+
+                            <div>
+                                <h3 class="font-serif text-2xl font-bold text-deep-navy group-hover:text-amber-800 transition-colors">
+                                    {{ $system['name'] }}
+                                </h3>
+                                <p class="text-xs font-semibold text-slate-500 mt-1">
+                                    {{ app()->getLocale() === 'id' ? $system['tagline_id'] : $system['tagline_en'] }}
+                                </p>
+                            </div>
+
+                            <p class="text-xs text-slate-600 leading-relaxed border-t border-stone-100 pt-3">
+                                {{ app()->getLocale() === 'id' ? $system['description_id'] : $system['description_en'] }}
+                            </p>
+
+                            <!-- Key Modules Checklist -->
+                            <div class="space-y-2 pt-2 border-t border-stone-100">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                                    {{ app()->getLocale() === 'id' ? 'Modul Inti Unggulan:' : 'Core Operational Modules:' }}
+                                </span>
+                                <ul class="space-y-1.5 text-xs text-slate-700">
+                                    @foreach(app()->getLocale() === 'id' ? $system['features_id'] : $system['features_en'] as $feat)
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-champagne-gold font-bold shrink-0">✓</span>
+                                            <span>{{ $feat }}</span>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </div>
+
+                            <!-- KPIs Strip -->
+                            <div class="grid grid-cols-3 gap-2 p-3 bg-slate-50 rounded border border-stone-200 text-center text-xs">
+                                @foreach($system['kpis'] as $kpi)
+                                    <div>
+                                        <span class="text-[9px] text-slate-500 uppercase block font-semibold truncate">{{ app()->getLocale() === 'id' ? $kpi['label_id'] : $kpi['label_en'] }}</span>
+                                        <span class="font-bold text-deep-navy block mt-0.5 text-xs truncate">{{ $kpi['val'] }}</span>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+
+                        <!-- Card Bottom Actions -->
+                        <div class="pt-5 mt-5 border-t border-stone-200 flex flex-col gap-2.5">
+                            <a href="{{ \App\Support\Anneta::whatsappUrl(app()->getLocale() === 'id' ? "Halo ANNETA Technologies, saya tertarik dengan sistem '{$system['name']}' di katalog demo. Ingin konsultasi kebutuhan kustom untuk perusahaan saya." : "Hello ANNETA Technologies, I am interested in the '{$system['name']}' system from your demo catalog. I would like to consult custom implementation.") }}"
+                               target="_blank" rel="noopener noreferrer"
+                               class="w-full py-2.5 px-4 text-center rounded bg-deep-navy hover:bg-dark-navy text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2">
+                                <span>{{ app()->getLocale() === 'id' ? 'Konsultasikan Sistem Ini' : 'Customize This System' }}</span>
+                                <span>→</span>
+                            </a>
+
+                            <a href="#interactive-suite"
+                               class="w-full py-2 px-3 text-center rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors">
+                                {{ app()->getLocale() === 'id' ? 'Buka Simulasi Live Demo ↓' : 'View Live Interactive Simulation ↓' }}
+                            </a>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </section>
+
+
+        <!-- =====================================================================
+             SECTION 2: PROMINENT INTERACTIVE OPERATIONAL SUITE
+             ===================================================================== -->
+        <section id="interactive-suite" class="space-y-4 pt-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-stone-300">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-champagne-gold block">
+                        HANDS-ON SIMULATOR
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-deep-navy">
+                        {{ app()->getLocale() === 'id' ? 'Simulasi Langsung Dashboard Operasional' : 'Live Operational Suite Showcase' }}
+                    </h2>
+                </div>
+                <div class="text-xs text-slate-500">
+                    {{ app()->getLocale() === 'id' ? 'Klik tombol dan tab di bawah untuk berinteraksi secara realtime' : 'Click tabs and actions below to test interactive responses' }}
+                </div>
+            </div>
+
+            <div class="pt-2">
+                <x-solutions-preview />
+            </div>
+        </section>
+
+
+        <!-- Toast Notification Container -->
         <div id="demo-toast"
              class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none max-w-md w-full bg-[#0B1F33] text-white p-4 rounded-lg shadow-2xl border border-champagne-gold/40 flex items-start gap-3">
             <div class="w-6 h-6 rounded-full bg-champagne-gold text-dark-navy flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
@@ -145,25 +282,70 @@
             <button type="button" onclick="hideToast()" class="text-slate-400 hover:text-white pointer-events-auto text-xs">✕</button>
         </div>
 
+
+        <!-- =====================================================================
+             SECTION 3: WHY CHOOSE ANNETA FOR CUSTOM SOFTWARE
+             ===================================================================== -->
+        <div class="bg-white border border-stone-300 rounded-lg p-8 sm:p-10 shadow-sm">
+            <div class="max-w-3xl mb-8">
+                <span class="text-[11px] font-semibold tracking-[0.2em] text-champagne-gold uppercase block mb-2">
+                    THE ANNETA ADVANTAGE
+                </span>
+                <h3 class="font-serif text-3xl font-bold text-deep-navy">
+                    {{ app()->getLocale() === 'id' ? 'Mengapa Memilih Custom Software Dibanding Aplikasi Jadi?' : 'Why Custom Architecture Beats Generic Pre-Packaged Tools' }}
+                </h3>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                    {{ app()->getLocale() === 'id' ? 'Aplikasi template di pasaran kerap memaksa bisnis Anda menyesuaikan SOP mereka, mengenakan biaya langganan per-user yang membengkak, dan membatasi integrasi.' : 'Off-the-shelf software forces your operations into rigid boxes, charges recurring per-user fees, and creates data silos.' }}
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 border-t border-stone-200 pt-8 text-xs text-slate-700">
+                <div class="space-y-2">
+                    <span class="font-serif italic text-2xl text-champagne-gold block">01</span>
+                    <h4 class="font-bold text-deep-navy text-sm">{{ app()->getLocale() === 'id' ? '100% Hak Milik Source Code' : '100% Code Ownership' }}</h4>
+                    <p class="text-slate-500 leading-relaxed">
+                        {{ app()->getLocale() === 'id' ? 'Aplikasi dan database sepenuhnya milik perusahaan Anda tanpa ketergantungan biaya lisensi bulanan pihak ketiga.' : 'You own your code, database, and business logic without mandatory recurring subscription fees.' }}
+                    </p>
+                </div>
+
+                <div class="space-y-2">
+                    <span class="font-serif italic text-2xl text-champagne-gold block">02</span>
+                    <h4 class="font-bold text-deep-navy text-sm">{{ app()->getLocale() === 'id' ? 'Sesuai SOP & Alur Eksisting' : 'Preserves Your Exact SOPs' }}</h4>
+                    <p class="text-slate-500 leading-relaxed">
+                        {{ app()->getLocale() === 'id' ? 'Kami memetakan formulir, hierarki persetujuan bertingkat, dan aturan stok persis seperti cara kerja tim Anda di lapangan.' : 'We map forms, validation rules, and approval hierarchies directly to your verified internal workflows.' }}
+                    </p>
+                </div>
+
+                <div class="space-y-2">
+                    <span class="font-serif italic text-2xl text-champagne-gold block">03</span>
+                    <h4 class="font-bold text-deep-navy text-sm">{{ app()->getLocale() === 'id' ? 'Privasi & Kedaulatan Data' : 'Dedicated Data Sovereignty' }}</h4>
+                    <p class="text-slate-500 leading-relaxed">
+                        {{ app()->getLocale() === 'id' ? 'Data operasional Anda berada di server privat Anda sendiri dengan jaminan Zero Third-Party Sharing.' : 'Your trade secrets and operational metrics remain isolated on private infrastructure.' }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+
         <!-- Bottom Consultation CTA Callout -->
         <div class="bg-[#0B1F33] text-white rounded-lg p-8 sm:p-12 border border-white/10 shadow-xl">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-8 space-y-3">
                     <span class="text-[11px] font-semibold tracking-[0.2em] text-champagne-gold uppercase block">
-                        TAILORED ENTERPRISE ARCHITECTURE
+                        DISCUSS YOUR REQUIREMENTS
                     </span>
                     <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white">
                         @if(app()->getLocale() === 'id')
-                            Ingin Mengembangkan Sistem Serupa Sesuai Alur Bisnis Anda?
+                            Ingin Membangun Solusi yang Dirancang Khusus untuk Bisnis Anda?
                         @else
-                            Ready to Build a Tailored System for Your Exact Workflows?
+                            Ready to Engineer a Tailored System for Your Enterprise?
                         @endif
                     </h3>
                     <p class="text-sm text-slate-300 leading-relaxed max-w-2xl">
                         @if(app()->getLocale() === 'id')
-                            Setiap perusahaan memiliki alur approval, formulir, dan pelaporan yang berbeda. ANNETA Technologies merancang dan membangun sistem perangkat lunak yang presisi mengikuti kebutuhan spesifik Anda.
+                            Diskusikan kendala operasional Anda bersama tim ANNETA Technologies. Kami akan membantu merumuskan arsitektur sistem, modul, dan estimasi waktu pengembangan.
                         @else
-                            Every enterprise maintains unique approval matrices, inventory rules, and reporting pipelines. ANNETA Technologies crafts custom software precisely mapped to your operational reality.
+                            Consult your operational bottlenecks directly with the ANNETA Technologies engineering team. We will outline the exact system architecture, required modules, and timeline.
                         @endif
                     </p>
                 </div>
@@ -193,7 +375,7 @@
             <div class="flex items-center gap-4 text-slate-300">
                 <a href="{{ route('home') }}" class="hover:text-champagne-gold transition-colors">{{ app()->getLocale() === 'id' ? 'Halaman Utama' : 'Homepage' }}</a>
                 <span>·</span>
-                <a href="{{ route('home') }}#solutions" class="hover:text-champagne-gold transition-colors">{{ app()->getLocale() === 'id' ? 'Solusi' : 'Solutions' }}</a>
+                <a href="{{ route('demo') }}" class="hover:text-champagne-gold transition-colors">{{ app()->getLocale() === 'id' ? 'Katalog Demo' : 'Demo Catalog' }}</a>
                 <span>·</span>
                 <a href="{{ route('home') }}#contact" class="hover:text-champagne-gold transition-colors">{{ app()->getLocale() === 'id' ? 'Kontak' : 'Contact' }}</a>
             </div>
@@ -230,7 +412,6 @@
             toast.classList.add('translate-y-24', 'opacity-0');
         }
 
-        // Attach simulated interactive click triggers to demo buttons
         document.addEventListener('DOMContentLoaded', function () {
             var actionButtons = document.querySelectorAll('#solutions-interactive-container button');
             actionButtons.forEach(function (btn) {

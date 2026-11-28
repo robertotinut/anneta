@@ -23,6 +23,10 @@
                     <li><a href="#hero" class="text-slate-300 hover:text-white transition-colors">{{ __('landing.nav.home') }}</a></li>
                     <li><a href="#services" class="text-slate-300 hover:text-white transition-colors">{{ __('landing.nav.services') }}</a></li>
                     <li><a href="#solutions" class="text-slate-300 hover:text-white transition-colors">{{ __('landing.nav.solutions') }}</a></li>
+                    <li><a href="{{ route('demo') }}" class="text-champagne-gold hover:text-soft-gold font-medium transition-colors flex items-center gap-1.5">
+                        <span>{{ app()->getLocale() === 'id' ? 'Live Demo' : 'Live Demos' }}</span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-champagne-gold animate-pulse"></span>
+                    </a></li>
                     <li><a href="#about" class="text-slate-300 hover:text-white transition-colors">{{ __('landing.nav.about') }}</a></li>
                     <li><a href="#contact" class="text-slate-300 hover:text-white transition-colors">{{ __('landing.nav.contact') }}</a></li>
                 </ul>
@@ -49,6 +53,11 @@
                         <li><a href="#solutions" class="text-slate-300 hover:text-white transition-colors">{{ __('landing.solutions.tab1.title') }}</a></li>
                         <li><a href="#solutions" class="text-slate-300 hover:text-white transition-colors">{{ __('landing.solutions.tab2.title') }}</a></li>
                         <li><a href="#solutions" class="text-slate-300 hover:text-white transition-colors">{{ __('landing.solutions.tab3.title') }}</a></li>
+                        <li class="pt-1">
+                            <a href="{{ route('demo') }}" class="text-champagne-gold hover:text-soft-gold text-xs font-semibold inline-flex items-center gap-1">
+                                <span>{{ app()->getLocale() === 'id' ? 'Lihat 6 Sistem di Katalog →' : 'View 6 Catalog Systems →' }}</span>
+                            </a>
+                        </li>
                     </ul>
                 </div>
 

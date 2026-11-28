@@ -14,9 +14,10 @@ class DemoPageTest extends TestCase
         $response = $this->get('/demo');
 
         $response->assertOk();
-        $response->assertSee('Interactive Prototype', false);
+        $response->assertSee('Enterprise System Catalog', false);
+        $response->assertSee('Stockora &amp; InventPro', false);
+        $response->assertSee('Purchasely Enterprise', false);
         $response->assertSee('ANNETA Operational Suite', false);
-        $response->assertSee('Inventory & Warehouse Systems', false);
     }
 
     /**
@@ -27,8 +28,9 @@ class DemoPageTest extends TestCase
         $response = $this->withSession(['locale' => 'id'])->get('/demo');
 
         $response->assertOk();
-        $response->assertSee('Simulasi Software Bisnis', false);
-        $response->assertSee('Konsultasi Kustom', false);
+        $response->assertSee('Katalog Sistem Teruji', false);
+        $response->assertSee('Konsultasi Proyek', false);
+        $response->assertSee('Manajemen Pergudangan &amp; Stok', false);
     }
 
     /**
@@ -40,6 +42,7 @@ class DemoPageTest extends TestCase
         $response = $this->get("http://{$domain}/");
 
         $response->assertOk();
-        $response->assertSee('Interactive Prototype', false);
+        $response->assertSee('Enterprise System Catalog', false);
+        $response->assertSee('ANNETA Operational Suite', false);
     }
 }
