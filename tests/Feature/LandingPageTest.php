@@ -3,10 +3,13 @@
 namespace Tests\Feature;
 
 use App\Support\Anneta;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class LandingPageTest extends TestCase
 {
+    use RefreshDatabase;
+
     /**
      * Test the landing page loads successfully with proper status and metadata.
      */
@@ -146,6 +149,15 @@ class LandingPageTest extends TestCase
 
         $waUrl = session('inquiry_whatsapp_url');
         $this->assertStringContainsString('6285854543488', $waUrl);
+
+        $this->assertDatabaseHas('inquiries', [
+            'name' => 'Budi Santoso',
+            'company' => 'PT Maju Bersama',
+            'whatsapp' => '+6285854543488',
+            'service' => 'Inventory & Warehouse Management',
+            'budget' => '1 - 3 Months',
+            'status' => 'new',
+        ]);
     }
 
     /**
@@ -170,6 +182,12 @@ class LandingPageTest extends TestCase
 
         $waUrl = session('inquiry_whatsapp_url');
         $this->assertStringContainsString('Halo%20ANNETA%20Technologies', $waUrl);
+
+        $this->assertDatabaseHas('inquiries', [
+            'name' => 'Budi Santoso',
+            'locale' => 'id',
+            'status' => 'new',
+        ]);
     }
 
     /**

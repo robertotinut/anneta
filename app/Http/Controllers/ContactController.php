@@ -2,9 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Inquiry;
+use App\Models\User;
+use App\Notifications\NewInquiryReceived;
 use App\Support\Anneta;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Notification;
 
 class ContactController extends Controller
 {
@@ -21,6 +26,27 @@ class ContactController extends Controller
             'budget' => ['nullable', 'string', 'max:100'],
             'message' => ['required', 'string', 'max:2000'],
         ]);
+
+        $inquiry = Inquiry::create([
+            'name' => $validated['name'],
+            'company' => $validated['company'] ?? null,
+            'whatsapp' => $validated['whatsapp'],
+            'service' => $validated['service'] ?? null,
+            'budget' => $validated['budget'] ?? null,
+            'message' => $validated['message'],
+            'locale' => app()->getLocale(),
+            'status' => 'new',
+            'ip_address' => $request->ip(),
+            'user_agent' => $request->userAgent(),
+        ]);
+
+        Log::info("Inquiry #{$inquiry->id} received from {$inquiry->name} ({$inquiry->whatsapp}) for {$inquiry->service}");
+
+        // Dispatch notification to administrators if any exist
+        $admins = User::all();
+        if ($admins->isNotEmpty()) {
+            Notification::send($admins, new NewInquiryReceived($inquiry));
+        }
 
         $isId = app()->getLocale() === 'id';
 
