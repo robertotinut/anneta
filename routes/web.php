@@ -3,12 +3,20 @@
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\InquiryController as AdminInquiryController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\DemoController;
 use App\Http\Controllers\LocaleController;
 use Illuminate\Support\Facades\Route;
+
+// Subdomain Routing for demo.anneta.cloud
+Route::domain('demo.'.config('anneta.website', 'anneta.cloud'))->group(function () {
+    Route::get('/', [DemoController::class, 'index'])->name('subdomain.demo');
+});
 
 Route::get('/', function () {
     return view('welcome');
 })->name('home');
+
+Route::get('/demo', [DemoController::class, 'index'])->name('demo');
 
 Route::get('/lang/{locale}', [LocaleController::class, 'switch'])->name('locale.switch');
 
