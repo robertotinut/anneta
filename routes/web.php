@@ -18,6 +18,12 @@ Route::get('/', function () {
 
 Route::get('/demo', [DemoController::class, 'index'])->name('demo');
 
+Route::get('/sitemap.xml', function () {
+    return response(file_get_contents(public_path('sitemap.xml')), 200, [
+        'Content-Type' => 'application/xml',
+    ]);
+});
+
 Route::get('/lang/{locale}', [LocaleController::class, 'switch'])->name('locale.switch');
 
 Route::post('/inquiry', [ContactController::class, 'store'])->name('inquiry.store');

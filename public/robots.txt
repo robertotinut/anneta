@@ -1,2 +1,6 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /admin/
+Disallow: /inquiry
+
+Sitemap: https://anneta.cloud/sitemap.xml

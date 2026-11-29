@@ -6,8 +6,94 @@
 
     <title>{{ app()->getLocale() === 'id' ? 'Katalog Sistem & Live Demo Interaktif · ANNETA Technologies' : 'Interactive Demo & Enterprise System Catalog · ANNETA Technologies' }}</title>
     <meta name="description" content="Eksplorasi katalog sistem software kustom ANNETA Technologies: Inventaris Multi-Gudang, Pengadaan & Purchasing, HR & Payroll, Farmasi Apotek, Kasir Multi-Outlet, dan Booking Fasilitas.">
+    <meta name="keywords" content="demo aplikasi bisnis, demo software inventaris wms, sistem pengadaan rfq online, hrms payroll indonesia demo, kasir retail multi cabang, booking lapangan online">
+    <meta name="author" content="ANNETA Technologies">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+
+    <!-- Canonical & Multilingual Hreflang Alternates -->
+    <link rel="canonical" href="https://anneta.cloud/demo">
+    <link rel="alternate" hreflang="id" href="{{ route('locale.switch', 'id') }}">
+    <link rel="alternate" hreflang="en" href="{{ route('locale.switch', 'en') }}">
+    <link rel="alternate" hreflang="x-default" href="https://anneta.cloud/demo">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:title" content="{{ app()->getLocale() === 'id' ? 'Katalog Sistem & Live Demo Interaktif · ANNETA Technologies' : 'Interactive Demo & Enterprise System Catalog · ANNETA Technologies' }}">
+    <meta property="og:description" content="Eksplorasi 6 arsitektur sistem nyata dari ANNETA: Stockora WMS, Purchasely Enterprise, SmartHR Payroll, ApotekPro, SiKasirPro, dan VenueKita.">
+    <meta property="og:site_name" content="ANNETA Technologies">
+    <meta property="og:locale" content="{{ app()->getLocale() === 'id' ? 'id_ID' : 'en_US' }}">
+    <meta property="og:image" content="{{ asset('og-image.jpg') }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ app()->getLocale() === 'id' ? 'Katalog Sistem & Live Demo Interaktif · ANNETA Technologies' : 'Interactive Demo & Enterprise System Catalog · ANNETA Technologies' }}">
+    <meta name="twitter:description" content="Eksplorasi 6 arsitektur sistem nyata: WMS Pergudangan, Pengadaan RFQ, HR Payroll, POS Kasir, dan Booking Fasilitas.">
+    <meta name="twitter:image" content="{{ asset('og-image.jpg') }}">
 
     <x-favicon />
+
+    <!-- Schema.org Catalog ItemList JSON-LD -->
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "ItemList",
+        "name": "ANNETA Technologies Enterprise Systems Catalog",
+        "description": "Curated collection of production-grade business software architectures.",
+        "itemListElement": [
+            {
+                "@@type": "SoftwareApplication",
+                "position": 1,
+                "name": "Stockora & InventPro",
+                "applicationCategory": "BusinessApplication",
+                "operatingSystem": "Web, Cloud, Self-Hosted",
+                "description": "Multi-warehouse inventory management with bin rack tracking, barcode scanning, and stock opname audit trail."
+            },
+            {
+                "@@type": "SoftwareApplication",
+                "position": 2,
+                "name": "Purchasely Enterprise",
+                "applicationCategory": "BusinessApplication",
+                "operatingSystem": "Web, Cloud, Self-Hosted",
+                "description": "Procurement lifecycle automation, multi-tier budget approvals, and RFQ vendor comparison."
+            },
+            {
+                "@@type": "SoftwareApplication",
+                "position": 3,
+                "name": "SmartHR Enterprise",
+                "applicationCategory": "BusinessApplication",
+                "operatingSystem": "Web, Cloud, Self-Hosted",
+                "description": "Human resources management system with geofence GPS attendance, leave approval matrices, and automated payroll."
+            },
+            {
+                "@@type": "SoftwareApplication",
+                "position": 4,
+                "name": "ApotekPro Medical",
+                "applicationCategory": "BusinessApplication",
+                "operatingSystem": "Web, Cloud, Self-Hosted",
+                "description": "Healthcare & pharmacy retail POS with batch FEFO/FIFO expiry tracking and prescription compounding."
+            },
+            {
+                "@@type": "SoftwareApplication",
+                "position": 5,
+                "name": "SiKasirPro Retail Suite",
+                "applicationCategory": "BusinessApplication",
+                "operatingSystem": "Web, Cloud, Self-Hosted",
+                "description": "Multi-outlet point of sale retail suite with thermal receipt printing and shift cash reconciliation."
+            },
+            {
+                "@@type": "SoftwareApplication",
+                "position": 6,
+                "name": "VenueKita Booking Engine",
+                "applicationCategory": "BusinessApplication",
+                "operatingSystem": "Web, Cloud, Self-Hosted",
+                "description": "Real-time sports arena and facility scheduling with hourly slot booking and deposit tracking."
+            }
+        ]
+    }
+    </script>
 
     <!-- Typography -->
     <link rel="preconnect" href="https://fonts.bunny.net">
