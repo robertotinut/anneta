@@ -7,6 +7,8 @@
     <title>{{ app()->getLocale() === 'id' ? 'Katalog Sistem & Live Demo Interaktif · ANNETA Technologies' : 'Interactive Demo & Enterprise System Catalog · ANNETA Technologies' }}</title>
     <meta name="description" content="Eksplorasi katalog sistem software kustom ANNETA Technologies: Inventaris Multi-Gudang, Pengadaan & Purchasing, HR & Payroll, Farmasi Apotek, Kasir Multi-Outlet, dan Booking Fasilitas.">
 
+    <x-favicon />
+
     <!-- Typography -->
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=cormorant-garamond:500,600,700|instrument-sans:400,500,600,700&display=swap" rel="stylesheet" />
